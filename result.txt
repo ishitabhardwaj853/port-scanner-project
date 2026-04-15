@@ -1,0 +1,6 @@
+Scan Result for 127.0.0.1
+Time: 2026-04-15 20:58:37.830309
+
+
+Scan Completed!
+Open Ports: []

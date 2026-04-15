@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Port Scanner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #3498db;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 95%;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .results {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .port {
+            background: #ecf3fc;
+            padding: 8px;
+            margin: 5px 0;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+
+        .no-result {
+            color: #888;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🔥 Port Scanner</h2>
+
+    <form method="POST">
+        <input type="text" name="target" placeholder="Enter Target (e.g. 127.0.0.1)" required>
+        <input type="number" name="start" placeholder="Start Port" required>
+        <input type="number" name="end" placeholder="End Port" required>
+        <button type="submit">Scan</button>
+    </form>
+
+    <div class="results">
+        <h3>Open Ports:</h3>
+
+        {% if result %}
+            {% for port in result %}
+                <div class="port">Port {{ port }} is OPEN</div>
+            {% endfor %}
+        {% else %}
+            <div class="no-result">No open ports found</div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
